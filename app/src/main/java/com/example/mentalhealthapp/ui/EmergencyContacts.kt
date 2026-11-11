@@ -22,6 +22,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -68,6 +69,22 @@ fun EmergencyContacts(navController: NavHostController) {
 
         Spacer(Modifier.height(12.dp))
         SupportLinesCard()
+
+        Text(
+            "Si prefieres escribir, consulta los chats de ayuda para jóvenes.",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(top = 16.dp)
+        )
+        OutlinedButton(
+            onClick = { navController.navigate(Routes.SUPPORT_CHATS) },
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 8.dp),
+            shape = RoundedCornerShape(16.dp)
+        ) {
+            Text("Ver chats de apoyo")
+        }
 
         Text(
             text = "Añadir persona",

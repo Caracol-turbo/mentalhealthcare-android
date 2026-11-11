@@ -21,6 +21,7 @@ import com.example.mentalhealthapp.ui.GroundingTechnique
 import com.example.mentalhealthapp.ui.HomeScreen
 import com.example.mentalhealthapp.ui.MentalHealthResources
 import com.example.mentalhealthapp.ui.MoodJournal
+import com.example.mentalhealthapp.ui.SupportChats
 import com.example.mentalhealthapp.ui.Routes
 import com.example.mentalhealthapp.ui.RegulationExercises
 import com.example.mentalhealthapp.ui.theme.MentalHealthAppTheme
@@ -50,6 +51,7 @@ class MainActivity : ComponentActivity() {
                         ) {
                             composable(Routes.HOME) { HomeScreen(navController) }
                             composable(Routes.EMERGENCY_CONTACTS) { EmergencyContacts(navController) }
+                            composable(Routes.SUPPORT_CHATS) { SupportChats(navController) }
                             composable(Routes.BREATHING) { BreathingExercise(navController) }
                             composable(Routes.GROUNDING) { GroundingTechnique(navController) }
                             composable(Routes.REGULATION) { RegulationExercises(navController) }

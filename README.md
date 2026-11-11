@@ -8,6 +8,7 @@ Aplicación Android de bienestar emocional creada con Kotlin y Jetpack Compose. 
 - Diario emocional con notas, selección de fecha y opciones para editar y borrar entradas. Los datos se guardan en el dispositivo.
 - Lista local de personas de confianza con acceso al marcador telefónico.
 - Teléfonos de apoyo para España (024, Teléfono de la Esperanza, ANAR y 112).
+- Directorio de chats de apoyo nacionales, autonómicos y municipales, con enlaces externos a cada entidad y sus ámbitos de atención.
 - Respiración guiada, técnica 5-4-3-2-1 y ejercicios breves de regulación emocional.
 - Enlaces a recursos de UNICEF y del Ministerio de Sanidad.
 
@@ -34,5 +35,6 @@ El APK de depuración aparece en `app/build/outputs/apk/debug/app-debug.apk`.
 
 - Confirmar si la app debe localizar teléfonos y recursos según el país; los teléfonos actuales son de España.
 - Revisar los enlaces externos y el contenido de apoyo antes de una publicación.
+- Mantener actualizado el directorio de chats: edades, cobertura y disponibilidad pueden variar; la lista actual es una selección verificada, no exhaustiva.
 - Definir si se necesitan funciones adicionales como sincronización, exportación o copias de seguridad. El diario y los contactos actualmente se almacenan solo en el dispositivo.
 - Preparar firma, ficha de tienda, capturas y política de privacidad si se va a distribuir públicamente.
