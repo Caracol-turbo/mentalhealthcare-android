@@ -29,9 +29,6 @@ gradle --no-daemon :app:assembleDebug
 
 El APK de depuración aparece en `app/build/outputs/apk/debug/app-debug.apk`.
 
-## Logo
-
-El recurso editable vectorial está en [`assets/mentalhealthcare-logo.svg`](assets/mentalhealthcare-logo.svg). La app también conserva la versión Android Vector Drawable en `app/src/main/res/drawable/ic_plant_logo.xml`.
 
 ## Pendiente de definir antes de publicar
 
