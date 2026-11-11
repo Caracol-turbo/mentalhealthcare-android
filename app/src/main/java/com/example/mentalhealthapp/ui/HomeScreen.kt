@@ -29,6 +29,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -42,12 +43,14 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
+import androidx.navigation.compose.currentBackStackEntryAsState
 import com.example.mentalhealthapp.ui.theme.SoftLavender
 import com.example.mentalhealthapp.ui.theme.SoftMint
 import com.example.mentalhealthapp.ui.theme.SoftPeach
 
 @Composable
 fun HomeScreen(navController: NavHostController) {
+    val currentBackStackEntry by navController.currentBackStackEntryAsState()
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -66,7 +69,7 @@ fun HomeScreen(navController: NavHostController) {
             modifier = Modifier.padding(top = 6.dp, bottom = 20.dp)
         )
 
-        QuickCheckInCard(navController)
+        QuickCheckInCard(navController, currentBackStackEntry?.id)
         Spacer(Modifier.height(16.dp))
 
         SupportCard()
@@ -118,10 +121,13 @@ fun HomeScreen(navController: NavHostController) {
 }
 
 @Composable
-private fun QuickCheckInCard(navController: NavHostController) {
+private fun QuickCheckInCard(navController: NavHostController, refreshKey: String?) {
     val context = LocalContext.current
     val storedMood = remember(context) { moodEntryForToday(context)?.moodId }
     var selectedMoodId by rememberSaveable { mutableStateOf(storedMood) }
+    LaunchedEffect(refreshKey) {
+        selectedMoodId = moodEntryForToday(context)?.moodId
+    }
     val selectedMood = moodOptions.firstOrNull { it.id == selectedMoodId }
 
     Card(
