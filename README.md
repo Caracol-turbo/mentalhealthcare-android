@@ -4,10 +4,9 @@ Aplicación Android de bienestar emocional creada con Kotlin y Jetpack Compose. 
 
 ## Funciones implementadas
 
-- Registro rápido del estado de ánimo desde el inicio.
 - Diario emocional con notas, selección de fecha y opciones para editar y borrar entradas. Los datos se guardan en el dispositivo.
 - Lista local de personas de confianza con acceso al marcador telefónico.
-- Teléfonos de apoyo para España (024, Teléfono de la Esperanza, ANAR y 112).
+- Teléfonos de apoyo para España (024, Teléfono de la Esperanza y ANAR), con acceso discreto al 112 para emergencias.
 - Directorio de chats de apoyo nacionales, autonómicos y municipales, con enlaces externos a cada entidad y sus ámbitos de atención.
 - Respiración guiada, técnica 5-4-3-2-1 y ejercicios breves de regulación emocional.
 - Enlaces a recursos de UNICEF y del Ministerio de Sanidad.

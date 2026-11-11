@@ -58,23 +58,33 @@ fun EmergencyContacts(navController: NavHostController) {
     var message by rememberSaveable { mutableStateOf<String?>(null) }
 
     ScreenLayout(
-        title = "Personas de confianza",
+        title = "Hablar con alguien",
         onBack = { navController.popBackStack() }
     ) {
         Text(
-            text = "Guarda aquí a personas a las que te gustaría poder llamar cuando necesites apoyo.",
+            text = "Elige un teléfono de ayuda, un chat de texto o una persona de confianza.",
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
 
-        Spacer(Modifier.height(12.dp))
+        Text(
+            "Teléfonos de ayuda",
+            style = MaterialTheme.typography.titleLarge,
+            fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.padding(top = 20.dp, bottom = 8.dp)
+        )
         SupportLinesCard()
 
         Text(
-            "Si prefieres escribir, consulta los chats de ayuda para jóvenes.",
+            "Chats de texto",
+            style = MaterialTheme.typography.titleLarge,
+            fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.padding(top = 24.dp, bottom = 4.dp)
+        )
+        Text(
+            "Servicios gratuitos de apoyo por chat o mensajería.",
             style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(top = 16.dp)
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         OutlinedButton(
             onClick = { navController.navigate(Routes.SUPPORT_CHATS) },
@@ -83,14 +93,25 @@ fun EmergencyContacts(navController: NavHostController) {
                 .padding(top = 8.dp),
             shape = RoundedCornerShape(16.dp)
         ) {
-            Text("Ver chats de apoyo")
+            Text("Explorar chats de apoyo")
         }
 
         Text(
-            text = "Añadir persona",
+            text = "Personas de confianza",
             style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.SemiBold,
             modifier = Modifier.padding(top = 24.dp, bottom = 8.dp)
+        )
+        Text(
+            "Guarda aquí a alguien a quien te gustaría poder llamar cuando necesites apoyo.",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Text(
+            text = "Añadir persona",
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.padding(top = 16.dp, bottom = 8.dp)
         )
         OutlinedTextField(
             value = name,

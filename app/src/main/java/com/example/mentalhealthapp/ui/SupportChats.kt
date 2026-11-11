@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
@@ -134,34 +133,6 @@ fun SupportChats(navController: NavHostController) {
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
 
-        Card(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = 16.dp),
-            shape = RoundedCornerShape(18.dp),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer)
-        ) {
-            Column(Modifier.padding(16.dp)) {
-                Text(
-                    "Si hay peligro inmediato",
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold
-                )
-                Text(
-                    "Llama al 112. Los chats de esta lista no son un servicio de emergencias.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    modifier = Modifier.padding(top = 4.dp)
-                )
-                Button(
-                    onClick = { openPhoneDialer(context, "112") },
-                    modifier = Modifier.padding(top = 10.dp),
-                    shape = RoundedCornerShape(14.dp)
-                ) {
-                    Text("Llamar al 112")
-                }
-            }
-        }
-
         Text(
             "España",
             style = MaterialTheme.typography.titleLarge,
@@ -245,13 +216,5 @@ private fun openSupportUrl(context: Context, url: String) {
         context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
     } catch (_: ActivityNotFoundException) {
         Toast.makeText(context, "No se encontró una aplicación para abrir este recurso.", Toast.LENGTH_SHORT).show()
-    }
-}
-
-private fun openPhoneDialer(context: Context, number: String) {
-    try {
-        context.startActivity(Intent(Intent.ACTION_DIAL, Uri.fromParts("tel", number, null)))
-    } catch (_: ActivityNotFoundException) {
-        Toast.makeText(context, "No se encontró una aplicación para realizar llamadas.", Toast.LENGTH_SHORT).show()
     }
 }

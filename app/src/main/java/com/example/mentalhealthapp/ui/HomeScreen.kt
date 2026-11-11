@@ -23,34 +23,24 @@ import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
-import androidx.navigation.compose.currentBackStackEntryAsState
 import com.example.mentalhealthapp.ui.theme.SoftLavender
 import com.example.mentalhealthapp.ui.theme.SoftMint
 import com.example.mentalhealthapp.ui.theme.SoftPeach
 
 @Composable
 fun HomeScreen(navController: NavHostController) {
-    val currentBackStackEntry by navController.currentBackStackEntryAsState()
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -69,11 +59,6 @@ fun HomeScreen(navController: NavHostController) {
             modifier = Modifier.padding(top = 6.dp, bottom = 20.dp)
         )
 
-        QuickCheckInCard(navController, currentBackStackEntry?.id)
-        Spacer(Modifier.height(16.dp))
-
-        SupportCard()
-
         Text(
             text = "¿Qué te ayudaría ahora?",
             style = MaterialTheme.typography.titleLarge,
@@ -83,7 +68,7 @@ fun HomeScreen(navController: NavHostController) {
 
         FeatureCard(
             title = "Hablar con alguien",
-            subtitle = "Tus personas de confianza, a mano",
+            subtitle = "Teléfonos, chats y personas de confianza",
             icon = Icons.Filled.Call,
             tint = SoftPeach
         ) { navController.navigate(Routes.EMERGENCY_CONTACTS) }
@@ -117,89 +102,6 @@ fun HomeScreen(navController: NavHostController) {
             icon = Icons.Filled.Info,
             tint = SoftLavender
         ) { navController.navigate(Routes.RESOURCES) }
-    }
-}
-
-@Composable
-private fun QuickCheckInCard(navController: NavHostController, refreshKey: String?) {
-    val context = LocalContext.current
-    val storedMood = remember(context) { moodEntryForToday(context)?.moodId }
-    var selectedMoodId by rememberSaveable { mutableStateOf(storedMood) }
-    LaunchedEffect(refreshKey) {
-        selectedMoodId = moodEntryForToday(context)?.moodId
-    }
-    val selectedMood = moodOptions.firstOrNull { it.id == selectedMoodId }
-
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(22.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
-    ) {
-        Column(Modifier.padding(16.dp)) {
-            Text(
-                "¿Cómo estás ahora?",
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.SemiBold
-            )
-            Text(
-                "Elige lo que más se acerque. Al tocarlo, se guarda en el diario de hoy; puedes cambiarlo cuando quieras.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(top = 4.dp, bottom = 10.dp)
-            )
-            MoodSelector(selectedMoodId = selectedMoodId) { moodId ->
-                val existingNotes = moodEntryForToday(context)?.notes.orEmpty()
-                saveMoodEntry(context, MoodEntry(todayDateMillis(), moodId, existingNotes))
-                selectedMoodId = moodId
-            }
-            if (selectedMood != null) {
-                val action = when (selectedMood.id) {
-                    "great", "good" -> "Guardar algo de este momento" to Routes.MOOD_JOURNAL
-                    "okay" -> "Probar la técnica de los sentidos" to Routes.GROUNDING
-                    "overwhelmed" -> "Elegir un ejercicio breve" to Routes.REGULATION
-                    else -> "Probar un ejercicio amable" to Routes.REGULATION
-                }
-                Text(
-                    "Gracias por hacer una pausa. No tienes que cambiar cómo te sientes.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(top = 10.dp)
-                )
-                Button(
-                    onClick = { navController.navigate(action.second) },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 8.dp),
-                    shape = RoundedCornerShape(14.dp)
-                ) {
-                    Text(action.first)
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun SupportCard() {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(24.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primary)
-    ) {
-        Column(Modifier.padding(20.dp)) {
-            Text(
-                text = "Un paso cada vez",
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onPrimary
-            )
-            Text(
-                text = "Pedir apoyo también es una forma de cuidarte.",
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.9f),
-                modifier = Modifier.padding(top = 6.dp)
-            )
-        }
     }
 }
 

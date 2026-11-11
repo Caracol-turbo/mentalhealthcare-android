@@ -15,6 +15,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -31,8 +32,7 @@ private data class SupportLine(
 private val supportLines = listOf(
     SupportLine("Línea 024", "024", "Apoyo ante pensamientos suicidas · gratuita, 24 h"),
     SupportLine("Teléfono de la Esperanza", "717003717", "Escucha y orientación en crisis · 24 h"),
-    SupportLine("ANAR · ayuda a menores", "900202010", "Apoyo para niños, niñas y adolescentes"),
-    SupportLine("Emergencias", "112", "Si hay peligro inmediato")
+    SupportLine("ANAR · ayuda a menores", "900202010", "Apoyo para niños, niñas y adolescentes")
 )
 
 @Composable
@@ -91,6 +91,23 @@ fun SupportLinesCard() {
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Text("Peligro inmediato", style = MaterialTheme.typography.bodyMedium)
+                TextButton(
+                    onClick = {
+                        val intent = Intent(Intent.ACTION_DIAL, Uri.fromParts("tel", "112", null))
+                        try {
+                            context.startActivity(intent)
+                        } catch (_: ActivityNotFoundException) {
+                            Toast.makeText(context, "No se encontró una aplicación para realizar llamadas.", Toast.LENGTH_SHORT).show()
+                        }
+                    }
+                ) { Text("112 · Llamar") }
+            }
         }
     }
 }
